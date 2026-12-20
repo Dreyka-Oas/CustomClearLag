@@ -35,9 +35,15 @@ export function Compare({ lang, clip, open, shut, first, still }: Props) {
     if (films.length < 2) return;
     if (!playing || !seen) return films.forEach((film) => film.pause());
     films.forEach((film) => void film.play().catch(() => {}));
-    // Two films drift apart little by little: the second one follows the first.
+    // Two films drift apart little by little: the second one follows the first by playing a bit faster or slower.
+    // A jump in time is seen as a jerk, so it is kept for a large gap.
     const sync = setInterval(() => {
-      if (Math.abs(films[0].currentTime - films[1].currentTime) > 0.08) films[1].currentTime = films[0].currentTime;
+      const [lead, follow] = films;
+      if (!lead.duration || lead.seeking || follow.seeking) return;
+      const turn = lead.duration;
+      const gap = ((lead.currentTime - follow.currentTime + turn * 1.5) % turn) - turn / 2;
+      if (Math.abs(gap) > 0.5) follow.currentTime = lead.currentTime;
+      follow.playbackRate = Math.abs(gap) > 0.5 ? 1 : 1 + Math.max(-0.1, Math.min(0.1, gap));
     }, 1000);
     return () => clearInterval(sync);
   }, [playing, seen, near]);

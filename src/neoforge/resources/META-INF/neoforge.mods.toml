@@ -9,8 +9,14 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 displayURL = "https://modrinth.com/mod/custom-clear-lag"
 logoFile = "logo.png"
+logoBlur = false
 authors = "${mod_authors}"
-description = "${mod_description}"
+credits = "${mod_authors}"
+description = '''
+${mod_description}
+
+Patreon: https://www.patreon.com/DreykaOas
+'''
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"
@@ -24,4 +30,11 @@ modId = "minecraft"
 type = "required"
 versionRange = "[${minecraft_version}]"
 ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "oascore"
+type = "required"
+versionRange = "[${oascore_version},)"
+ordering = "AFTER"
 side = "BOTH"

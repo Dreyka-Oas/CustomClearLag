@@ -10,4 +10,6 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    // Renamed like the game: it names game classes.
+    modCompileOnly("oas.dreyka.oascore:oascore-fabric-$minecraft_version:$oascore_version") { transitive = false }
 }

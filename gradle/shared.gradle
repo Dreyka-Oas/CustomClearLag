@@ -7,6 +7,23 @@ base.libsDirectory = rootProject.layout.projectDirectory.dir('build/jars')
 int classes = java_version as int
 java.toolchain.languageVersion = JavaLanguageVersion.of(classes)
 
+// OasCore holds the settings and their screen. Every jar of the mod carries it, so players install nothing else.
+def oascore = "oascore-$loader-$minecraft_version"
+configurations {
+    embedded { transitive = false }
+}
+
+repositories {
+    mavenLocal { content { includeGroup 'oas.dreyka.oascore' } }
+}
+
+dependencies {
+    embedded "oas.dreyka.oascore:$oascore:$oascore_version"
+    if (build_script != 'fabric-remap') {
+        compileOnly("oas.dreyka.oascore:$oascore:$oascore_version") { transitive = false }
+    }
+}
+
 sourceSets.main {
     def folders = ['common', loader] + compat.split(',').collect { "compat/${it.trim()}" }
     java.srcDirs = folders.collect { rootProject.file("src/$it/java") }
@@ -24,13 +41,37 @@ def loaderLine = loader == 'neoforge' ? loader_version.substring(0, loader_versi
 tasks.named('processResources', ProcessResources) {
     def values = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, mod_license: mod_license, mod_authors: mod_authors,
                   mod_description: mod_description, minecraft_version: minecraft_version, java_version: java_version,
-                  loader_line: loaderLine]
+                  loader_line: loaderLine, oascore_version: oascore_version, oascore_jar: "$oascore-${oascore_version}.jar".toString()]
+    if (project.hasProperty('fabric_version')) {
+        // Without the "+1.21.1" that follows it.
+        values.fabric_api = fabric_version.tokenize('+')[0]
+    }
     // Only Forge needs a pack.mcmeta: without it the game ignores the translations of the jar.
     if (project.hasProperty('pack_format')) {
         values.pack_format = pack_format
     }
     inputs.properties values
     filesMatching(['fabric.mod.json', 'META-INF/*.toml', 'pack.mcmeta']) { expand values }
+}
+
+// Forge and NeoForge find the jars inside a jar through this list; Fabric reads them in fabric.mod.json.
+def jarList = tasks.register('jarList') {
+    def list = layout.buildDirectory.file('jarjar/metadata.json')
+    def text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([jars: [[
+        identifier: [group: 'oas.dreyka.oascore', artifact: oascore.toString()],
+        version: [range: "[$oascore_version,)".toString(), artifactVersion: oascore_version],
+        path: "META-INF/jarjar/$oascore-${oascore_version}.jar".toString(),
+        isObfuscated: minecraft_version == '1.20.1']]]))
+    inputs.property('text', text)
+    outputs.file(list)
+    doLast { list.get().asFile.text = text }
+}
+
+tasks.named('jar', Jar) {
+    from(configurations.embedded) { into(loader == 'fabric' ? 'META-INF/jars' : 'META-INF/jarjar') }
+    if (loader != 'fabric') {
+        from(jarList) { into 'META-INF/jarjar' }
+    }
 }
 
 tasks.withType(AbstractArchiveTask).configureEach {

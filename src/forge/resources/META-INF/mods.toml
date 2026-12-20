@@ -9,8 +9,14 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 displayURL = "https://modrinth.com/mod/custom-clear-lag"
 logoFile = "logo.png"
+logoBlur = false
 authors = "${mod_authors}"
-description = "${mod_description}"
+credits = "${mod_authors}"
+description = '''
+${mod_description}
+
+Patreon: https://www.patreon.com/DreykaOas
+'''
 # A server with the mod accepts players without it, and the other way round.
 displayTest = "IGNORE_ALL_VERSION"
 
@@ -26,4 +32,11 @@ modId = "minecraft"
 mandatory = true
 versionRange = "[${minecraft_version}]"
 ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "oascore"
+mandatory = true
+versionRange = "[${oascore_version},)"
+ordering = "AFTER"
 side = "BOTH"

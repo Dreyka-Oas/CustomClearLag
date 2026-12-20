@@ -8,7 +8,6 @@ import oas.dreyka.customclearlag.ClearLag;
 @Mod(ClearLag.MOD_ID)
 public final class ClearLagForge {
     public ClearLagForge() {
-        ScreenNetwork.register();
-        ServerEvents.listen(new ClearLag(FMLPaths.CONFIGDIR.get(), ScreenNetwork::open));
+        ServerEvents.listen(new ClearLag(FMLPaths.CONFIGDIR.get()));
     }
 }

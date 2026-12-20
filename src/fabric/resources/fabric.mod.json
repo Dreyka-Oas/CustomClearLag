@@ -14,13 +14,25 @@
   "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["oas.dreyka.customclearlag.fabric.ClearLagFabric"],
-    "client": ["oas.dreyka.customclearlag.fabric.ClearLagFabricClient"]
+    "main": [{ "adapter": "oas", "value": "oas.dreyka.customclearlag.fabric.ClearLagFabric" }]
   },
+  "jars": [{ "file": "META-INF/jars/${oascore_jar}" }],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "${minecraft_version}",
+    "oascore": ">=${oascore_version}"
+  },
+  "recommends": {
     "java": ">=${java_version}",
-    "fabric-api": "*"
+    "fabric-api": ">=${fabric_api}"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.modrinth": "https://modrinth.com/mod/custom-clear-lag",
+        "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/custom-clear-lag",
+        "modmenu.patreon": "https://www.patreon.com/DreykaOas"
+      }
+    }
   }
 }

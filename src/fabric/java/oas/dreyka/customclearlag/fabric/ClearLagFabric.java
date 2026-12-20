@@ -12,8 +12,7 @@ import oas.dreyka.customclearlag.command.ClearLagCommand;
 public final class ClearLagFabric implements ModInitializer {
     @Override
     public void onInitialize() {
-        ScreenNetwork.register();
-        ClearLag mod = new ClearLag(FabricLoader.getInstance().getConfigDir(), ScreenNetwork::open);
+        ClearLag mod = new ClearLag(FabricLoader.getInstance().getConfigDir());
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> ClearLagCommand.register(dispatcher, mod));
         ServerLifecycleEvents.SERVER_STARTED.register(mod::serverStarted);
         ServerTickEvents.END_SERVER_TICK.register(server -> mod.serverTick());

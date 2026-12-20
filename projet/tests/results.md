@@ -15,3 +15,6 @@ start to the next.
 Some games of test 3 failed at first because of the kept test world, not of the mod: the player was in the sky, against a
 hill or out of the map. Each game now starts in a new flat world, and the animals float and cannot be hurt. Fabric 26.4.1,
 NeoForge 1.21.1 and Forge 1.20.1 were played again that way; the 23 others passed in the kept worlds.
+
+Replayed on the final jars (OasCore 1.3.0 final, licence inside): tests 1 to 4 pass on all 26. Fabric 1.21.1 failed in test 3
+and 4 only while both ran at the same time on one game; each passed when played again alone.

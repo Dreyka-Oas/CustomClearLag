@@ -68,6 +68,7 @@ def jarList = tasks.register('jarList') {
 }
 
 tasks.named('jar', Jar) {
+    from rootProject.file('LICENSE')
     from(configurations.embedded) { into(loader == 'fabric' ? 'META-INF/jars' : 'META-INF/jarjar') }
     if (loader != 'fabric') {
         from(jarList) { into 'META-INF/jarjar' }

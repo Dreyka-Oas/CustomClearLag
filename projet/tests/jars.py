@@ -12,6 +12,7 @@ for loader, mc in cells:
     if inside not in names: bad.append("no OasCore")
     elif zipfile.ZipFile(io.BytesIO(jar.read(inside))).testzip(): bad.append("OasCore is damaged")
     if "logo.png" not in names: bad.append("no icon")
+    if "LICENSE" not in names: bad.append("no licence")
     file = {"fabric": "fabric.mod.json", "neoforge": "META-INF/neoforge.mods.toml", "forge": "META-INF/mods.toml"}[loader]
     text = jar.read(file).decode()
     if "${" in text: bad.append("metadata not filled")

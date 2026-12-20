@@ -1,0 +1,38 @@
+// Forge 1.20.1: the game runs with SRG names, the jar is renamed after the build.
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle'
+    id 'net.minecraftforge.renamer'
+}
+
+apply from: rootProject.file('gradle/shared.gradle')
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${loader_version}")
+}
+
+tasks.named('jar', Jar) {
+    archiveClassifier = 'unobfuscated'
+    destinationDirectory = layout.buildDirectory.dir('libs')
+}
+
+renamer.mappings.from minecraft.dependency.toSrgFile
+renamer.classes(tasks.named('jar', Jar)) {
+    archiveClassifier = ''
+    output = base.libsDirectory.file("${base.archivesName.get()}-${version}.jar")
+}
+
+tasks.named('assemble') {
+    dependsOn 'renameJar'
+}

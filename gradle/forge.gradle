@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle'
+}
+
+apply from: rootProject.file('gradle/shared.gradle')
+
+minecraft {
+    if ((java_version as int) <= 21) {
+        mappings channel: 'official', version: minecraft_version
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${loader_version}")
+}

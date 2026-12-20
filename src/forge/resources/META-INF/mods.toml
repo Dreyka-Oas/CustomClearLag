@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[${loader_line},)"
+license = "${mod_license}"
+issueTrackerURL = "https://github.com/Dreyka-Oas/CustomClearLag/issues"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+displayURL = "https://modrinth.com/mod/custom-clear-lag"
+logoFile = "logo.png"
+authors = "${mod_authors}"
+description = "${mod_description}"
+# A server with the mod accepts players without it, and the other way round.
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.${mod_id}]]
+modId = "forge"
+mandatory = true
+versionRange = "[${loader_line},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"

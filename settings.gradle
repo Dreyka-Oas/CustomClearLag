@@ -1,0 +1,31 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.neoforged.net/releases' }
+        maven { url = 'https://maven.minecraftforge.net/' }
+    }
+    plugins {
+        id 'net.fabricmc.fabric-loom' version '1.20.2'
+        id 'net.fabricmc.fabric-loom-remap' version '1.20.2'
+        id 'net.neoforged.moddev' version '2.0.151'
+        id 'net.minecraftforge.gradle' version '7.0.42'
+        id 'net.minecraftforge.renamer' version '1.1.8+'
+    }
+}
+
+rootProject.name = 'custom_clear_lag'
+
+// One project per folder versions/<loader>/<minecraft>, named <loader>-<minecraft>. The folder holds only the numbers
+// of that version, the build itself is shared by every version of a loader.
+file('versions').eachDir { loader ->
+    loader.eachDir { cell ->
+        def properties = new Properties()
+        new File(cell, 'gradle.properties').withInputStream { properties.load(it) }
+        def path = ":${loader.name}-${cell.name}"
+        include path
+        project(path).projectDir = cell
+        project(path).buildFileName = "../../../gradle/${properties.getProperty('build_script')}.gradle"
+    }
+}

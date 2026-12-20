@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/custom-clear-lag",
+    "sources": "https://github.com/Dreyka-Oas/CustomClearLag",
+    "issues": "https://github.com/Dreyka-Oas/CustomClearLag/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["oas.dreyka.customclearlag.fabric.ClearLagFabric"],
+    "client": ["oas.dreyka.customclearlag.fabric.ClearLagFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  }
+}

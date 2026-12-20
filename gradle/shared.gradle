@@ -1,0 +1,35 @@
+// What every version of every loader has in common.
+version = mod_version
+group = 'oas.dreyka.customclearlag'
+base.archivesName = "${mod_id}-${loader}-${minecraft_version}"
+base.libsDirectory = rootProject.layout.projectDirectory.dir('build/jars')
+
+int classes = java_version as int
+java.toolchain.languageVersion = JavaLanguageVersion.of(classes)
+
+sourceSets.main {
+    def folders = ['common', loader] + compat.split(',').collect { "compat/${it.trim()}" }
+    java.srcDirs = folders.collect { rootProject.file("src/$it/java") }
+    resources.srcDirs = folders.collect { rootProject.file("src/$it/resources") }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = classes
+}
+
+// The oldest loader accepted: the first of its line, 47 for Forge 47.4.32, 21.1 for NeoForge 21.1.268.
+def loaderLine = loader == 'neoforge' ? loader_version.substring(0, loader_version.lastIndexOf('.')) : loader_version.tokenize('.')[0]
+
+tasks.named('processResources', ProcessResources) {
+    def values = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, mod_license: mod_license, mod_authors: mod_authors,
+                  mod_description: mod_description, minecraft_version: minecraft_version, java_version: java_version,
+                  loader_line: loaderLine]
+    inputs.properties values
+    filesMatching(['fabric.mod.json', 'META-INF/*.toml']) { expand values }
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

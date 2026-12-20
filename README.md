@@ -17,6 +17,8 @@ It works on the server alone: players do not need the mod to join, and read the 
 | 26.1.2, 26.2, 26.3 | yes | yes | yes |
 | 26.4.1 | yes | yes (NeoForge beta) | yes |
 
+Guide, film and pictures: [the mod's site](https://custom-clear-lag.persodreykaoas.workers.dev/en).
+
 Fabric needs [Fabric API](https://modrinth.com/mod/fabric-api). The settings screen comes from
 [OasCore](https://github.com/Dreyka-Oas/OasCore), which is inside the jar: nothing else to install.
 

@@ -45,4 +45,6 @@ settings screen, is inside the jar: nothing else to install.
 
 The mod speaks English and French. Each player reads the messages in their own language, even without the mod.
 
+Guide, film and pictures: [the mod's site](https://custom-clear-lag.persodreykaoas.workers.dev/en).
+
 Found a bug? [Tell me on GitHub](https://github.com/Dreyka-Oas/CustomClearLag/issues).

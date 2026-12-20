@@ -1,0 +1,37 @@
+name: Bug / Bogue
+description: Something does not work. Quelque chose ne marche pas.
+labels: [bug]
+body:
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft version / Version de Minecraft
+      placeholder: 1.21.1
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Loader
+      options: [Fabric, NeoForge, Forge]
+    validations:
+      required: true
+  - type: input
+    id: mods
+    attributes:
+      label: Custom Clear Lag version, and other mods / Version de Custom Clear Lag, et autres mods
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happens, and how to see it / Ce qui se passe, et comment le voir
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: latest.log
+      description: Drop the file here. Dépose le fichier ici.
+    validations:
+      required: true

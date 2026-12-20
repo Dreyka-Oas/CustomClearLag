@@ -1,0 +1,10 @@
+name: Idea / Idée
+description: Something you would like. Quelque chose que tu aimerais.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like, and what for / Ce que tu aimerais, et pour quoi faire
+    validations:
+      required: true

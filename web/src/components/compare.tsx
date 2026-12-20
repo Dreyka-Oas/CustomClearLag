@@ -1,6 +1,7 @@
 'use client';
 import { IconArrowsHorizontal, IconPlayerPause, IconPlayerPlay } from '@tabler/icons-react';
 import { useEffect, useRef, useState } from 'react';
+import { Countdown } from '@/components/countdown';
 import { ImageComparison, ImageComparisonLayer, ImageComparisonSlider } from '@/components/motion/image-comparison';
 import type { Lang } from '@/lib/site';
 import { mod } from '@/mod';
@@ -10,10 +11,11 @@ const text = {
   en: { slide: 'Slide to compare', play: 'Play', pause: 'Pause' },
 };
 
-type Props = { lang: Lang; clip: string; open: string; shut: string; first?: boolean; still?: boolean };
+type Props = { lang: Lang; clip: string; open: string; shut: string; first?: boolean; still?: boolean; at?: number };
 
 // The same place twice, before and after, cut by a line the reader moves. `still`: pictures only, no film.
-export function Compare({ lang, clip, open, shut, first, still }: Props) {
+// `at`: second of the clip when the clean-up happens, shown as a countdown.
+export function Compare({ lang, clip, open, shut, first, still, at }: Props) {
   const t = text[lang];
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -62,6 +64,7 @@ export function Compare({ lang, clip, open, shut, first, still }: Props) {
         {layer('without', shut)}
         <span className="absolute top-3 left-3 rounded-sm bg-night px-2 py-1 text-sm font-semibold text-white">{mod.compare[lang][0]}</span>
         <span className="absolute top-3 right-3 rounded-sm bg-main px-2 py-1 text-sm font-semibold text-white">{mod.compare[lang][1]}</span>
+        {at && <Countdown lang={lang} box={box} at={at} running={playing && seen && near} />}
         <ImageComparisonSlider className="bg-white">
           <span className="absolute top-1/2 left-1/2 grid size-11 -translate-1/2 place-items-center rounded-sm border-b-4 border-second-dark bg-second text-second-ink"><IconArrowsHorizontal stroke={1.75} aria-hidden="true" /></span>
         </ImageComparisonSlider>

@@ -1,6 +1,7 @@
 'use client';
 import { IconPlayerPause, IconPlayerPlay } from '@tabler/icons-react';
 import { useEffect, useRef, useState } from 'react';
+import { Countdown } from '@/components/countdown';
 import type { Lang } from '@/lib/site';
 
 const text = {
@@ -8,9 +9,9 @@ const text = {
   en: { play: 'Play', pause: 'Pause' },
 };
 
-type Props = { lang: Lang; clip: string; alt: string; first?: boolean; children: string };
+type Props = { lang: Lang; clip: string; alt: string; first?: boolean; at?: number; children: string };
 
-export function Film({ lang, clip, alt, first, children }: Props) {
+export function Film({ lang, clip, alt, first, at, children }: Props) {
   const t = text[lang];
   const box = useRef<HTMLElement>(null);
   const film = useRef<HTMLVideoElement>(null);
@@ -39,6 +40,7 @@ export function Film({ lang, clip, alt, first, children }: Props) {
       <div className="relative aspect-video">
         <img src={picture} width={1280} height={720} alt={alt} loading={first ? 'eager' : 'lazy'} className="absolute inset-0 size-full object-cover" />
         {near && <video ref={film} src={`/assets/film/${clip}-with.mp4`} poster={picture} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} className="absolute inset-0 size-full object-cover" />}
+        {at && <Countdown lang={lang} box={box} at={at} running={playing && seen && near} />}
       </div>
       <figcaption className="flex min-h-11 items-center justify-between gap-3 pl-3 text-sm text-fd-muted-foreground">
         {children}

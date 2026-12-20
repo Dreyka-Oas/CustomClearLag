@@ -6,7 +6,7 @@
 | Author | Dreyka Oas |
 | Summary | Removes dropped items and the creatures you choose at regular intervals to keep the server smooth. |
 | Summary, French | Supprime les objets au sol et les créatures que tu choisis, à intervalle régulier, pour que le serveur reste fluide. |
-| Licence | Apache-2.0 |
+| Licence | MIT |
 | Site | none yet |
 | Modrinth | https://modrinth.com/mod/custom-clear-lag |
 | CurseForge | https://www.curseforge.com/minecraft/mc-mods/custom-clear-lag |

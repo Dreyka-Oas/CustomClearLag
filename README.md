@@ -67,4 +67,4 @@ The tests are listed in `projet/tests/suite.md`.
 
 ## License
 
-[Apache-2.0](LICENSE)
+[MIT](LICENSE)

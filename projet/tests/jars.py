@@ -15,7 +15,7 @@ for loader, mc in cells:
     file = {"fabric": "fabric.mod.json", "neoforge": "META-INF/neoforge.mods.toml", "forge": "META-INF/mods.toml"}[loader]
     text = jar.read(file).decode()
     if "${" in text: bad.append("metadata not filled")
-    for wanted in (G["mod_version"], "Dreyka Oas", "Apache-2.0", "logo.png", "patreon.com/DreykaOas", "/issues", "oascore"):
+    for wanted in (G["mod_version"], "Dreyka Oas", "MIT", "logo.png", "patreon.com/DreykaOas", "/issues", "oascore"):
         if wanted not in text: bad.append(f"no {wanted} in the metadata")
     if loader == "fabric":
         if json.loads(text)["jars"][0]["file"] != inside: bad.append("OasCore not declared")

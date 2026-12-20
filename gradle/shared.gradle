@@ -25,8 +25,12 @@ tasks.named('processResources', ProcessResources) {
     def values = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, mod_license: mod_license, mod_authors: mod_authors,
                   mod_description: mod_description, minecraft_version: minecraft_version, java_version: java_version,
                   loader_line: loaderLine]
+    // Only Forge needs a pack.mcmeta: without it the game ignores the translations of the jar.
+    if (project.hasProperty('pack_format')) {
+        values.pack_format = pack_format
+    }
     inputs.properties values
-    filesMatching(['fabric.mod.json', 'META-INF/*.toml']) { expand values }
+    filesMatching(['fabric.mod.json', 'META-INF/*.toml', 'pack.mcmeta']) { expand values }
 }
 
 tasks.withType(AbstractArchiveTask).configureEach {

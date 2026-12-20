@@ -1,0 +1,24 @@
+---
+title: "Les messages"
+description: "Vos joueurs ont le temps de ramasser leurs affaires."
+icon: Message2
+---
+
+<Film first clip="messages" alt="Dans le chat, en rouge : Clear lag will begin in 10 seconds. Des objets couvrent l'herbe.">L'alerte, puis le nettoyage 10 secondes après</Film>
+
+Deux messages rouges arrivent dans le chat. Chaque joueur les lit en français ou en anglais, selon sa langue, même sans le mod.
+
+| Moment | En français | En anglais |
+| --- | --- | --- |
+| avant | Nettoyage dans 60 secondes | Clear lag will begin in 60 seconds |
+| pendant | Nettoyage en cours | Clear lag in progress |
+
+## Changer le délai [#delay]
+
+L'alerte part 60 secondes avant le nettoyage. Dans le film, ce délai est réglé sur 10.
+
+Le réglage s'appelle `warningSeconds`, ou `Alerte (secondes)` à l'écran. Avec `0`, il n'y a plus d'alerte.
+
+## Ne rien afficher [#quiet]
+
+Mettez `showMessages` sur `false`. Le nettoyage se fait alors sans un mot.

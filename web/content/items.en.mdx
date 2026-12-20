@@ -1,0 +1,36 @@
+---
+title: "Dropped items"
+description: "All of them, only those on your list, or all but those."
+icon: Diamond
+---
+
+<Compare first clip="items" open="About 600 items lie on the grass of a village." shut="After the clean-up, not one item is left. The villager is still there." />
+
+At first the list is empty and everything goes. Once you put an item on it, the list decides.
+
+## Two ways to read the list [#modes]
+
+The same list can be used to throw away or to keep. The setting `Dropped items` makes that choice.
+
+| On the screen | In the file | What goes |
+| --- | --- | --- |
+| The listed ones | `only_listed` | the items on the list |
+| All but the listed ones | `all_but_listed` | every other item |
+| No item | `none` | no item, only the creatures you chose |
+
+<Callout type="warn" title="An empty list protects nothing">
+While it is empty, the first two choices remove every dropped item.
+</Callout>
+
+## Keep your treasures [#keep]
+
+<Film clip="treasure" alt="Diamonds, emeralds and netherite ingots are all that is left on the grass.">Set to All but the listed ones</Film>
+
+In this film, the list holds the diamond, the emerald and the netherite ingot. The rest of the pile goes. Here are the two lines of the file:
+
+```json
+"itemMode": "all_but_listed",
+"items": ["minecraft:diamond", "minecraft:emerald", "minecraft:netherite_ingot"]
+```
+
+To fill the list without typing, use [the grid](/en/grid).

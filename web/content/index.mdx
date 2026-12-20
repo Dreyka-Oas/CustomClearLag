@@ -1,0 +1,59 @@
+---
+title: Accueil
+headline: "Le sol se nettoie tout seul"
+description: "Un serveur se remplit d'objets au sol et ralentit. Ce mod les enlève à intervalle régulier, avec les créatures que vous choisissez, et prévient les joueurs avant."
+icon: Home
+---
+
+<Infobox title="Custom Clear Lag">
+  <Row name="Auteur">[Dreyka Oas](https://modrinth.com/user/DreykaOas)</Row>
+  <Row name="Version"><ReleaseFact show="version" /></Row>
+  <Row name="Minecraft"><ReleaseFact show="games" /></Row>
+  <Row name="Chargeurs"><ReleaseFact show="loaders" /></Row>
+  <Row name="Où">sur le serveur, ou en solo</Row>
+  <Row name="Langues">français, anglais</Row>
+  <Row name="Licence">MIT</Row>
+</Infobox>
+
+Seul le serveur a besoin du mod. Vos joueurs entrent sans rien installer.
+
+Dès le départ, il enlève tous les objets au sol toutes les 5 minutes. Le temps, les objets et les créatures se changent dans un écran du jeu.
+
+Les joueurs ne sont jamais enlevés. Les créatures qui portent une étiquette non plus.
+
+<Buttons />
+
+<video className="not-prose my-6 w-full rounded-sm border-2" src="/assets/film/presentation.mp4" poster="/assets/img/presentation.webp" width="1920" height="1080" controls playsInline preload="none" aria-label="Film de présentation de Custom Clear Lag, 40 secondes" />
+
+<Compare first clip="items" open="Un village dont l'herbe est couverte d'environ 600 objets." shut="Le même village après un nettoyage : l'herbe est vide, les maisons n'ont pas bougé." />
+
+## Ce que vous réglez [#features]
+
+Le film montre le réglage de départ. Le reste se choisit.
+
+<Ways>
+  <Way order={0} clip="treasure" icon="Diamond" title="Objets au sol" href="/items">Tous, une liste, ou tous sauf vos trésors.</Way>
+  <Way order={1} clip="mobs" icon="Paw" title="Créatures" href="/creatures">Les zombies partent, les vaches restent. C'est vous qui voyez.</Way>
+  <Way order={2} clip="grid" icon="LayoutGrid" title="La grille" href="/grid">Un clic sur une image, et l'objet est dans la liste.</Way>
+  <Way order={3} clip="messages" icon="Message2" title="Les messages" href="/messages">Une alerte dans le chat avant chaque nettoyage.</Way>
+</Ways>
+
+## Premier essai [#first]
+
+Cette commande nettoie tout de suite :
+
+```
+/cclearlag now
+```
+
+Celle-ci dit combien de temps il reste avant le prochain nettoyage :
+
+```
+/cclearlag
+```
+
+Les autres sont sur la page [Commandes](/commands).
+
+## Et le mod, il pèse combien ? [#cost]
+
+0,02 % du fil principal du serveur, celui qui fait tourner le jeu. La mesure a été faite sur NeoForge 1.21.1, avec 2000 entités et un nettoyage compris.

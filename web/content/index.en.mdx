@@ -1,0 +1,59 @@
+---
+title: Home
+headline: "The ground cleans itself up"
+description: "A server fills up with dropped items and slows down. This mod removes them at regular intervals, along with the creatures you choose, and warns the players first."
+icon: Home
+---
+
+<Infobox title="Custom Clear Lag">
+  <Row name="Author">[Dreyka Oas](https://modrinth.com/user/DreykaOas)</Row>
+  <Row name="Version"><ReleaseFact show="version" /></Row>
+  <Row name="Minecraft"><ReleaseFact show="games" /></Row>
+  <Row name="Loaders"><ReleaseFact show="loaders" /></Row>
+  <Row name="Where">on the server, or in single player</Row>
+  <Row name="Languages">English, French</Row>
+  <Row name="License">MIT</Row>
+</Infobox>
+
+Only the server needs the mod. Your players join without installing anything.
+
+Out of the box, it removes every dropped item every 5 minutes. The time, the items and the creatures can be changed on a screen in the game.
+
+Players are never removed. Creatures with a name tag are safe too.
+
+<Buttons />
+
+<video className="not-prose my-6 w-full rounded-sm border-2" src="/assets/film/presentation.mp4" poster="/assets/img/presentation.webp" width="1920" height="1080" controls playsInline preload="none" aria-label="Custom Clear Lag presentation film, 40 seconds" />
+
+<Compare first clip="items" open="A village with about 600 items lying on the grass." shut="The same village after a clean-up: the grass is empty, the houses are untouched." />
+
+## What you can set [#features]
+
+The film shows the mod as it starts. The rest is up to you.
+
+<Ways>
+  <Way order={0} clip="treasure" icon="Diamond" title="Dropped items" href="/en/items">All of them, a list, or all but your treasures.</Way>
+  <Way order={1} clip="mobs" icon="Paw" title="Creatures" href="/en/creatures">Zombies go, cows stay. You decide.</Way>
+  <Way order={2} clip="grid" icon="LayoutGrid" title="The grid" href="/en/grid">Click a picture, and the item is on the list.</Way>
+  <Way order={3} clip="messages" icon="Message2" title="Messages" href="/en/messages">A warning in the chat before each clean-up.</Way>
+</Ways>
+
+## First try [#first]
+
+This command cleans up now:
+
+```
+/cclearlag now
+```
+
+This one tells how much time is left before the next clean-up:
+
+```
+/cclearlag
+```
+
+The others are on the [Commands](/en/commands) page.
+
+## How heavy is the mod itself? [#cost]
+
+0.02 % of the server's main thread, the one that runs the game. This was measured on NeoForge 1.21.1, with 2000 entities and one clean-up included.

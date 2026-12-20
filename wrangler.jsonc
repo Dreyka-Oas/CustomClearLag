@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "custom-clear-lag",
+  "compatibility_date": "2026-12-20",
+  "assets": { "directory": "./web/out", "not_found_handling": "404-page" }
+}

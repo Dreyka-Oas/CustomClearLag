@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/atkinson-hyperlegible-mono';
+@import './theme.css';
+
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', monospace;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+}
+
+html {
+  color-scheme: light dark;
+  scrollbar-gutter: stable;
+}
+
+body {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  font-family: var(--font-sans);
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0 !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+.prose :is(h2, h3) {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Tailwind gives buttons the plain arrow: anything that can be clicked shows the hand. */
+:is(a[href], button, summary, select, label:has(input), [role='button'], [role='option']):not(:disabled) { cursor: pointer; }
+
+/* Buttons have the thickness of a block and sink when pressed. */
+.block-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 4px;
+  padding: 0.5rem 1.1rem;
+  background: var(--color-fd-card);
+  color: var(--color-fd-foreground);
+  box-shadow: inset 0 0 0 2px var(--color-fd-border), 0 4px 0 var(--color-fd-border);
+  font-weight: 650;
+  transition: transform 90ms ease-out;
+}
+.block-button svg { width: 1.35rem; height: 1.35rem; flex: none; }
+.block-button-main { background: var(--color-main); color: #fff; box-shadow: 0 4px 0 var(--color-main-dark); }
+.block-button-second { background: var(--color-second); color: var(--color-second-ink); box-shadow: 0 4px 0 var(--color-second-dark); }
+.block-button:hover { transform: translateY(-2px); }
+.block-button:active { transform: translateY(3px); }
+
+.gate {
+  appearance: none;
+  position: relative;
+  width: 52px;
+  height: 28px;
+  flex: none;
+  border-radius: 4px;
+  background: #6b7a86;
+  cursor: pointer;
+}
+.gate::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 20px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 180ms cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.gate:checked { background: var(--color-main); }
+.gate:checked::before { transform: translateX(24px); }
+
+td code { white-space: nowrap; }
+#nd-subnav, [data-toc-popover] header { background: var(--color-fd-background) !important; backdrop-filter: none !important; }
+
+/* Commands wrap instead of hiding their end. */
+figure.shiki pre { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Room for a thumb: the menus of the theme are made for a mouse. */
+@media (max-width: 1023px), (pointer: coarse) {
+  #nd-subnav :is(a, button), aside :is(a, button), [data-toc-popover] button, figure.shiki button { min-width: 44px; min-height: 44px; }
+  figure.shiki button { display: grid; place-items: center; }
+  figure.shiki > .absolute { top: 1px; right: 1px; }
+  figure.shiki pre > code > .line { padding-right: 3.5rem; }
+}
+
+:is(a, button, input, summary):focus-visible { outline: 3px solid var(--color-fd-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+/* Setting names are long: smaller cells keep the whole table on a phone. */
+@media (max-width: 639px) {
+  .prose :is(td, th) { padding-inline: 0.35rem; }
+  .prose td code { font-size: 0.69rem; padding-inline: 0.1rem; }
+}

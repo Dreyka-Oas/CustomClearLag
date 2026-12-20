@@ -1,0 +1,53 @@
+---
+title: "Réglages"
+description: "Dans l'écran du jeu, ou à la main dans le fichier. Les deux marchent tout de suite."
+icon: Adjustments
+---
+
+Ouvrez l'écran avec `/oas custom_clear_lag`, ou avec le bouton OAS du menu pause.
+
+| Réglage | Au départ | Effet |
+| --- | --- | --- |
+| `time` | `5` | minutes entre deux nettoyages, de 1 à 1440 |
+| `itemMode` | `only_listed` | ce que veut dire [la liste d'objets](/items#modes) |
+| `items` | `[]` | la liste d'objets ; vide, elle les veut tous |
+| `creatures` | `[]` | [les créatures](/creatures) à enlever |
+| `command` | vide | commandes lancées après chaque nettoyage |
+| `showMessages` | `true` | prévient les joueurs avant et pendant |
+| `warningSeconds` | `60` | secondes entre l'alerte et le nettoyage, `0` pour aucune alerte |
+
+## Le fichier [#file]
+
+Il est dans le dossier `config/oas/custom_clear_lag`.
+
+```json title="custom_clear_lag.json"
+{
+  "cleaning": {
+    "time": 5,
+    "itemMode": "only_listed",
+    "items": ["minecraft:cobblestone"],
+    "creatures": ["minecraft:zombie"],
+    "command": ""
+  },
+  "messages": {
+    "showMessages": true,
+    "warningSeconds": 60
+  }
+}
+```
+
+Un fichier abîmé n'arrête pas le serveur. Il est mis de côté, et le mod repart avec les réglages de départ.
+
+## Ajouter une commande [#command]
+
+Le mod peut lancer vos commandes après chaque nettoyage. Séparez-les avec `&&` :
+
+```json
+"command": "say Le sol est propre && weather clear"
+```
+
+## Depuis une ancienne version [#old]
+
+Vos réglages étaient dans `config/oas_work/clear_lag.json`. Ils sont repris au premier démarrage, et une commande écrite par vous marche encore.
+
+L'ancien réglage de départ `kill @e`, qui tuait aussi les joueurs, est retiré.

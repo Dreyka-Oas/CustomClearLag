@@ -1,0 +1,53 @@
+---
+title: "Settings"
+description: "On the in-game screen, or by hand in the file. Both work at once."
+icon: Adjustments
+---
+
+Open the screen with `/oas custom_clear_lag`, or with the OAS button of the pause menu.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `time` | `5` | minutes between two clean-ups, from 1 to 1440 |
+| `itemMode` | `only_listed` | what [the item list](/en/items#modes) means |
+| `items` | `[]` | the item list; empty, it means all of them |
+| `creatures` | `[]` | [the creatures](/en/creatures) to remove |
+| `command` | empty | commands run after each clean-up |
+| `showMessages` | `true` | tells the players before and during |
+| `warningSeconds` | `60` | seconds between the warning and the clean-up, `0` for no warning |
+
+## The file [#file]
+
+It is in the folder `config/oas/custom_clear_lag`.
+
+```json title="custom_clear_lag.json"
+{
+  "cleaning": {
+    "time": 5,
+    "itemMode": "only_listed",
+    "items": ["minecraft:cobblestone"],
+    "creatures": ["minecraft:zombie"],
+    "command": ""
+  },
+  "messages": {
+    "showMessages": true,
+    "warningSeconds": 60
+  }
+}
+```
+
+A broken file does not stop the server. It is kept aside, and the mod starts again with the defaults.
+
+## Add a command [#command]
+
+The mod can run your own commands after each clean-up. Separate them with `&&`:
+
+```json
+"command": "say The ground is clean && weather clear"
+```
+
+## From an older version [#old]
+
+Your settings were in `config/oas_work/clear_lag.json`. They are taken over at the first start, and a command you wrote yourself still runs.
+
+The old default `kill @e`, which also killed players, is dropped.

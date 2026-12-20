@@ -1,0 +1,46 @@
+/* Day: the pale green of the icon. Night: the lawn of the filmed village at dusk. Diamond blue comes from the items that stay. */
+/* main: the first button, the "with" label. second: the infobox title, sliders, gift buttons; dark = edge, ink = text on it. */
+@theme {
+  --color-second: #86d9dc;
+  --color-second-dark: #3f8f95;
+  --color-second-ink: #0c2a2d;
+  --color-night: #14241d;
+  --color-main: #1c7a4b;
+  --color-main-dark: #0f4a2c;
+
+  --color-fd-background: #e8f3ec;
+  --color-fd-foreground: #17291f;
+  --color-fd-muted: #d9eae0;
+  --color-fd-muted-foreground: #446053;
+  --color-fd-popover: #f5fbf7;
+  --color-fd-popover-foreground: #17291f;
+  --color-fd-card: #f5fbf7;
+  --color-fd-card-foreground: #17291f;
+  --color-fd-border: #b3cfbf;
+  --color-fd-primary: #176b41;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #d9eae0;
+  --color-fd-secondary-foreground: #17291f;
+  --color-fd-accent: #cbe2d5;
+  --color-fd-accent-foreground: #17291f;
+  --color-fd-ring: #176b41;
+}
+
+.dark {
+  --color-fd-background: #1a2f27;
+  --color-fd-foreground: #e5f1ea;
+  --color-fd-muted: #253f34;
+  --color-fd-muted-foreground: #a9c4b6;
+  --color-fd-popover: #223a30;
+  --color-fd-popover-foreground: #e5f1ea;
+  --color-fd-card: #21392f;
+  --color-fd-card-foreground: #e5f1ea;
+  --color-fd-border: #3f6352;
+  --color-fd-primary: #83dfab;
+  --color-fd-primary-foreground: #0b2417;
+  --color-fd-secondary: #29453a;
+  --color-fd-secondary-foreground: #e5f1ea;
+  --color-fd-accent: #2f4f41;
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-ring: #83dfab;
+}

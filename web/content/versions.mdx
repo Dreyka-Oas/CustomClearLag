@@ -1,0 +1,28 @@
+---
+title: "Versions"
+description: "Un fichier par version de Minecraft et par chargeur."
+icon: Table
+---
+
+La liste vient de Modrinth et se met à jour seule. Chaque numéro ouvre le fichier.
+
+<VersionsTable />
+
+Ce wiki décrit la version 1.2.0. Avant elle, le mod n'avait ni la grille ni l'écran de réglages, et il n'existait que pour NeoForge.
+
+## Avec quoi [#needs]
+
+| Mod | Besoin |
+| --- | --- |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | obligatoire avec Fabric |
+| OasCore | déjà dans le fichier |
+
+OasCore dessine l'écran de réglages. Vous n'avez rien à installer pour lui.
+
+## Avec d'autres mods [#mods]
+
+Les objets et les créatures de vos autres mods se choisissent dans [la grille](/grid). Dans le fichier, écrivez leur nom complet :
+
+```json
+"items": ["autremod:caillou"]
+```

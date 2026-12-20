@@ -1,0 +1,36 @@
+---
+title: "Objets au sol"
+description: "Tous, seulement ceux de votre liste, ou tous sauf ceux-là."
+icon: Diamond
+---
+
+<Compare first clip="items" open="Environ 600 objets traînent sur l'herbe d'un village." shut="Après le nettoyage, plus un seul objet. Le villageois est toujours là." />
+
+Au départ, la liste est vide et tout part. Dès que vous y mettez un objet, c'est elle qui décide.
+
+## Les deux façons de lire la liste [#modes]
+
+La même liste peut servir à jeter ou à garder. Le réglage `Objets au sol` fait ce choix.
+
+| À l'écran | Dans le fichier | Ce qui part |
+| --- | --- | --- |
+| Ceux de la liste | `only_listed` | les objets de la liste |
+| Tous sauf la liste | `all_but_listed` | tous les autres objets |
+| Aucun objet | `none` | aucun objet, seulement les créatures choisies |
+
+<Callout type="warn" title="Une liste vide ne protège rien">
+Tant qu'elle est vide, les deux premiers choix enlèvent tous les objets au sol.
+</Callout>
+
+## Garder vos trésors [#keep]
+
+<Film clip="treasure" alt="Des diamants, des émeraudes et des lingots de netherite restent seuls sur l'herbe.">Réglé sur Tous sauf la liste</Film>
+
+Dans ce film, la liste contient le diamant, l'émeraude et le lingot de netherite. Tout le reste du tas part. Voici les deux lignes du fichier :
+
+```json
+"itemMode": "all_but_listed",
+"items": ["minecraft:diamond", "minecraft:emerald", "minecraft:netherite_ingot"]
+```
+
+Pour remplir la liste sans rien écrire, passez par [la grille](/grid).

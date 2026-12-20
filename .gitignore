@@ -3,3 +3,10 @@ build/
 run/
 .ia/
 __pycache__/
+node_modules/
+.next/
+.source/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+.wrangler/

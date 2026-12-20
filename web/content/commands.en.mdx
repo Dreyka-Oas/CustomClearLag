@@ -1,0 +1,31 @@
+---
+title: "Commands"
+description: "They start with /cclearlag, except the one that opens the screen."
+icon: Terminal2
+---
+
+You need level 4, the server owner's. `/oas` is different: it is for a player who has the mod in their game.
+
+| Command | Effect |
+| --- | --- |
+| `/cclearlag` | tells how much time is left before the next clean-up |
+| `/cclearlag status` | the same |
+| `/cclearlag now` | cleans up now |
+| `/cclearlag stop true` | stops the automatic clean-up |
+| `/cclearlag stop false` | starts it again |
+| `/cclearlag reset` | starts the countdown again |
+| `/oas custom_clear_lag` | opens [the settings](/en/config) |
+
+## Take a break [#pause]
+
+Emptying your chests on the ground to sort them? Stop the clean-up first:
+
+```
+/cclearlag stop true
+```
+
+Once everything is sorted:
+
+```
+/cclearlag stop false
+```

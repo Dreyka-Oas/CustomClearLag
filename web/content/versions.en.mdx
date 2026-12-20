@@ -1,0 +1,28 @@
+---
+title: "Versions"
+description: "One file per Minecraft version and per loader."
+icon: Table
+---
+
+This list comes from Modrinth and updates itself. Each number opens the file.
+
+<VersionsTable />
+
+This wiki describes version 1.2.0. Before it, the mod had no grid and no settings screen, and it was for NeoForge only.
+
+## What it needs [#needs]
+
+| Mod | Need |
+| --- | --- |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | required with Fabric |
+| OasCore | already in the file |
+
+OasCore draws the settings screen. You have nothing to install for it.
+
+## With other mods [#mods]
+
+The items and creatures of your other mods can be chosen in [the grid](/en/grid). In the file, write their full name:
+
+```json
+"items": ["othermod:pebble"]
+```

@@ -1,0 +1,31 @@
+---
+title: "Commandes"
+description: "Elles commencent par /cclearlag, sauf celle qui ouvre l'écran."
+icon: Terminal2
+---
+
+Il faut le niveau 4, celui du propriétaire du serveur. `/oas` est à part : elle est pour un joueur qui a le mod dans son jeu.
+
+| Commande | Effet |
+| --- | --- |
+| `/cclearlag` | dit combien de temps il reste avant le prochain nettoyage |
+| `/cclearlag status` | la même chose |
+| `/cclearlag now` | nettoie tout de suite |
+| `/cclearlag stop true` | arrête le nettoyage automatique |
+| `/cclearlag stop false` | le remet en route |
+| `/cclearlag reset` | reprend le compte à rebours au début |
+| `/oas custom_clear_lag` | ouvre [les réglages](/config) |
+
+## Faire une pause [#pause]
+
+Vous videz vos coffres par terre pour les trier ? Arrêtez d'abord le nettoyage :
+
+```
+/cclearlag stop true
+```
+
+Une fois le tri fini :
+
+```
+/cclearlag stop false
+```

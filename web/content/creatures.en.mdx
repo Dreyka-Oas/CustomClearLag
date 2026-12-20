@@ -1,0 +1,25 @@
+---
+title: "Creatures"
+description: "None of them goes until you choose some."
+icon: Paw
+---
+
+<Compare first clip="mobs" open="In the evening, zombies, skeletons, spiders and creepers stand in front of a village." shut="After the clean-up, three cows and one zombie are left." />
+
+Four creatures are on the list here: the zombie, the skeleton, the spider and the creeper. The cows are not, so they stay. And that zombie at the back? It has a name, Rex, so the mod leaves it alone.
+
+## Choose them [#choose]
+
+Open the screen with `/oas custom_clear_lag`, then `Creatures`.
+
+<Film clip="creatures" alt="The grid of creatures. The zombie is chosen, its frame is green.">A click on the zombie, then a search</Film>
+
+By hand, it is this line in [the file](/en/config#file):
+
+```json
+"creatures": ["minecraft:zombie", "minecraft:skeleton", "minecraft:spider", "minecraft:creeper"]
+```
+
+## What never goes [#safe]
+
+A player is never removed. Neither is a creature with a name tag: name your animals, and the mod does not touch them.

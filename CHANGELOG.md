@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+- On Fabric, Fabric API is now a required dependency: without it Fabric itself says what is missing.
+- OasCore 1.4.3 inside: fixes in the settings screen (scrollbar, pick windows, damaged files) and against players
+  flooding a server.
+
 ## 1.2.0
 
 New

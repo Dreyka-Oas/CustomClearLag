@@ -20,11 +20,11 @@
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "${minecraft_version}",
-    "oascore": ">=${oascore_version}"
+    "oascore": ">=${oascore_version}",
+    "fabric-api": ">=${fabric_api}"
   },
   "recommends": {
-    "java": ">=${java_version}",
-    "fabric-api": ">=${fabric_api}"
+    "java": ">=${java_version}"
   },
   "custom": {
     "modmenu": {

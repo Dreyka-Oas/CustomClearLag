@@ -19,7 +19,9 @@ for loader, mc in cells:
     for wanted in (G["mod_version"], "Dreyka Oas", "MIT", "logo.png", "patreon.com/DreykaOas", "/issues", "oascore"):
         if wanted not in text: bad.append(f"no {wanted} in the metadata")
     if loader == "fabric":
-        if json.loads(text)["jars"][0]["file"] != inside: bad.append("OasCore not declared")
+        meta = json.loads(text)
+        if meta["jars"][0]["file"] != inside: bad.append("OasCore not declared")
+        if "fabric-api" not in meta["depends"]: bad.append("Fabric API not required")
     elif json.loads(jar.read("META-INF/jarjar/metadata.json"))["jars"][0]["path"] != inside: bad.append("OasCore not declared")
     keys = [set(json.loads(jar.read(f"assets/{G['mod_id']}/lang/{l}.json"))) for l in ("en_us", "fr_fr")]
     if keys[0] != keys[1]: bad.append(f"texts missing in a language: {keys[0] ^ keys[1]}")

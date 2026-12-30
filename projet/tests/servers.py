@@ -24,7 +24,7 @@ class Check:
     """One cell being tested: its server, its settings file and what went wrong."""
 
     def __init__(self, cell):
-        self.cell, self.problems, self.server = cell, [], None
+        self.cell, self.problems, self.server, self.minutes = cell, [], None, CLEANING["time"]
         self.version = tuple(map(int, properties(cell)["minecraft_version"].split(".")))
         self.settings = SERVERS / cell / "config/oas/custom_clear_lag/custom_clear_lag.json"
 
@@ -33,13 +33,14 @@ class Check:
             self.problems.append(name)
 
     def edit(self, cleaning, messages=None):
-        content = {"cleaning": {**CLEANING, **cleaning}, "messages": {**MESSAGES, **(messages or {})}}
-        self.write(json.dumps(content))
+        self.minutes = cleaning.get("time", self.minutes + 1)
+        content = {"cleaning": {**CLEANING, **cleaning, "time": self.minutes}, "messages": {**MESSAGES, **(messages or {})}}
+        self.settings.write_text(json.dumps(content))
+        self.that(f"hand edit read: {cleaning}", until(self.minutes_shown, 15))
 
-    def write(self, text):
-        self.settings.write_text(text)
-        # The mod looks at its file every second or so, and says nothing when it has read it.
-        time.sleep(3)
+    def minutes_shown(self):
+        answer = self.server.ask("cclearlag status", r"Every \d+ min")
+        return answer is not None and f"Every {self.minutes} min" in answer
 
     def there(self, kind):
         answer = self.server.ask(f"execute if entity @e[type=minecraft:{kind}]", r"Test (passed|failed)")
@@ -91,10 +92,12 @@ def creatures(check):
 
 
 def mistakes(check):
-    check.write("{oops")
-    check.that("settings kept after a half edit", check.server.ask("cclearlag status", "Every 5 min"))
+    check.server.forget()
+    check.settings.write_text("{oops")
+    check.that("half edit told", check.server.wait(check.settings.name, 15))
+    check.that("settings kept after a half edit", check.minutes_shown())
     check.edit({"command": "kil @e"})
-    check.that("refused command told", any("The game refuses the command" in line for line in check.server.lines))
+    check.that("refused command told", until(lambda: any("The game refuses the command" in line for line in check.server.lines)))
 
 
 def countdown(check):

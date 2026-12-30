@@ -6,10 +6,12 @@ import re
 import subprocess
 import sys
 
+import dedicated
 from cells import built_jar
 from dedicated import SERVERS, Server, install, prepare
 
 PORT = 25790
+dedicated.LIGHT = []
 ENTITIES = 2000
 # More than the 6000 ticks between two clean-ups, so that one is counted.
 TICKS = 8000

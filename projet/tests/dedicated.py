@@ -18,6 +18,7 @@ from cells import ROOT, properties
 SERVERS = pathlib.Path(os.environ.get("CCL_SERVERS", ROOT / "build/servers"))
 INSTALLERS = pathlib.Path.home() / ".local/share/mcweb/installers"
 GRADLE = pathlib.Path(pwd.getpwuid(os.getuid()).pw_dir) / ".gradle/caches/modules-2/files-2.1"
+LIGHT = ["-XX:TieredStopAtLevel=1", "-XX:ReservedCodeCacheSize=240m"]
 START_SECONDS = 300
 # A bare stone floor: animals of its own would spoil the counts.
 WORLD = """level-type=minecraft\\:flat
@@ -59,7 +60,7 @@ def install(cell):
         start = [f"@{arguments.relative_to(folder)}"]
     else:
         start = ["-jar", next(folder.glob("*forge*shim*.jar"), next(folder.glob("*forge*.jar"))).name]
-    return ["nice", "-n", "10", java, "-XX:ActiveProcessorCount=2", "-Xmx1g", *start, "nogui"]
+    return ["nice", "-n", "10", java, "-XX:ActiveProcessorCount=2", *LIGHT, "-Xmx1g", *start, "nogui"]
 
 
 def prepare(cell, port, jar):

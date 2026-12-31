@@ -49,7 +49,7 @@ def install(cell):
             urllib.request.urlretrieve(address, folder / "server.jar")
         else:
             name = f"forge-{minecraft}-{version}" if loader == "forge" else f"neoforge-{version}"
-            command = [java, "-Xmx1g", "-jar", INSTALLERS / f"{name}-installer.jar", "--installServer", folder]
+            command = [java, "-Xmx1g", "-Djava.io.tmpdir=.", "-jar", INSTALLERS / f"{name}-installer.jar", "--installServer", folder]
             with install_lock, open(folder / "install.log", "w") as log:
                 subprocess.run(command, cwd=folder, stdout=log, stderr=log, check=True)
         (folder / "installed").touch()

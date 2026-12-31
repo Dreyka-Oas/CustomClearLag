@@ -1,5 +1,6 @@
 """The game of this session in mcweb."""
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -12,7 +13,8 @@ SHOTS = ROOT / "build/shots"
 
 class Game:
     def run(self, *arguments):
-        return subprocess.run(["mcweb", *map(str, arguments)], capture_output=True, text=True, timeout=420)
+        return subprocess.run(["mcweb", *map(str, arguments)], capture_output=True, text=True, timeout=420,
+                              env={**os.environ, "MCWEB_SIZE": "1920x1080", "MCWEB_GUI_SCALE": "3"})
 
     def key(self, name, pause=0.5):
         self.run("key", name)
@@ -40,7 +42,17 @@ class Game:
         return pathlib.Path(status["log"]).read_text(errors="replace")
 
     def pick(self, row, name):
-        """Opens the grid of a setting and clicks the first thing found under this name."""
-        self.click(968, row, 1)
+        """Opens the grid of a setting and clicks the first thing found, just under the name typed."""
+        self.click(1500, row, 1)
         self.type(name, 0.8)
-        self.click(113, 213)
+        self.click(434, self.place(name) + 72)
+
+    def place(self, text):
+        """The height of a writing. The window of a grid is as tall as what it holds, which changes with the version."""
+        for _ in range(5):
+            texts = self.run("texts").stdout
+            line = next((line for line in texts.splitlines() if text in line.lower()), None)
+            if line:
+                return int(line.split()[1])
+            time.sleep(1)
+        raise RuntimeError(f"{text} not on the screen: {texts[:300]}")

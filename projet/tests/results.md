@@ -18,3 +18,15 @@ NeoForge 1.21.1 and Forge 1.20.1 were played again that way; the 23 others passe
 
 Replayed on the final jars (OasCore 1.3.0 final, licence inside): tests 1 to 4 pass on all 26. Fabric 1.21.1 failed in test 3
 and 4 only while both ran at the same time on one game; each passed when played again alone.
+
+# Results, version 1.2.1, 2026-12-31
+
+| Test | Result |
+|---|---|
+| 1. Jars | 26/26 |
+| 2. Dedicated servers | 26/26 |
+| 3. In the game | 26/26 |
+| 4. Joined to a server | NeoForge 1.21.1, Fabric 1.21.1 and Forge 1.20.1 pass |
+
+The first run of test 3 failed on three cells because the test clicked a fixed place, which moves with the version. It now
+finds the typed text on screen. Test 5 (cost on the server) was not run again.

@@ -15,7 +15,9 @@ def properties(cell):
 
 
 def built_jar(cell):
-    return next((ROOT / "build/jars").glob(f"custom_clear_lag-{cell}-*.jar"))
+    lines = (ROOT / "gradle.properties").read_text().splitlines()
+    version = next(line.split("=", 1)[1].strip() for line in lines if line.startswith("mod_version="))
+    return ROOT / "build/jars" / f"custom_clear_lag-{cell}-{version}.jar"
 
 
 def until(condition, seconds=10):

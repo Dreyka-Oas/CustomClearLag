@@ -71,7 +71,7 @@ class Check(Game):
 def choose(game):
     game.title("Test 1 : je choisis un objet et une creature")
     game.open_screen()
-    game.click(900, 317, 0)
+    game.click(1500, 317, 0)
     for key in ("End", "Backspace"):
         game.key(key, 0)
     game.type("7", 0)
@@ -107,8 +107,8 @@ def clean_listed(game):
 def clean_all_but_listed(game):
     game.title("Test 3 : tous sauf la liste")
     game.open_screen()
-    game.click(968, ITEM_MODE_ROW, 0.8)
-    game.click(900, 491)
+    game.click(1500, ITEM_MODE_ROW, 0.8)
+    game.click(1500, 491)
     game.saved("itemMode", "all_but_listed")
     game.key("Escape")
     game.drop("diamond_ore")
